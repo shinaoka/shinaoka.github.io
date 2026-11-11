@@ -23,5 +23,8 @@
 * [i-QMS 2026: Dimensionality Reduction and Agentic AI Development for Diagrammatic Many-Body Methods (2026/11/30)](/assets/iqms2026.pdf)
 * [Sophia Symposium 2026 (SSCAIP): Rebuilding Computational Physics in Rust with AI Agents (2026/11/7)](/assets/sophia2026.pdf)
 * [NIMS Seminar: Tensor Compression for Quantum Physics: Modern Scientific Software with AI Agents (2026/10/1)](/assets/nims2026.pdf)
+* [PNGF9: Quantics tensor trains and tensor cross interpolation for nonequilibrium Green's function simulations: algorithms and the tensor4all ecosystem (2026/8/24)](/assets/pngf9_2026.pdf)
+* [Harnessing Quantum 2026 (Evening Talk): Building a Physics-Grade Rust Tensor Ecosystem with Agentic AI Engineering (2026/7/29)](/assets/harnessing_quantum2026.pdf)
+* [Interplay between neural and tensor networks (Grenoble): Building a Rust-Based Tensor Network Ecosystem with Agentic AI Engineering (2026/7/10)](/assets/grenoble2026.pdf)
 * [The 13th Workshop on Quantum Many-Body Computation (2025/4/12)](/assets/QMBC2025.pdf)
 * [物性研究のための量子アルゴリズム最前線 (2023年3月28-29日)](https://qiqb.osaka-u.ac.jp/labs/ueda/fqacmp/) [[slides]](/assets/fqacmp.pdf)
