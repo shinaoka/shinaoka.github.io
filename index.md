@@ -11,6 +11,12 @@ We develop computational methods for condensed matter physics based on a wide ra
 
 [研究室紹介](lab_guide.html)
 
+<div class="notice--primary" style="text-align:center;" markdown="1">
+### Tensor4all
+
+[Visit tensor4all.org →](https://tensor4all.org){: .btn .btn--primary .btn--x-large}
+</div>
+
 [学術変革領域B 量子古典融合アルゴリズムが拓く計算物質科学](https://qc-hybrid.github.io)
 
 ## Writing and Notes
