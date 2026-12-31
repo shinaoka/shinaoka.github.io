@@ -14,9 +14,9 @@ lang_switcher: "**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugiju
 
 随着用自然语言与生成式 AI 智能体讨论物理与算法、并以机械化闭环推进实现、测试与优化的研究方式成为日常，过去建立在“人类亲手敲代码、亲眼读细节”这一前提之上的编程语言选择标准已经发生了根本改变。将日常科研试错与生产级底层实现拆成两种语言的理由大幅弱化，从探索性原型一直到底层高性能计算（HPC）基础设施，全栈统一使用同一门编译型语言变得更加合理。尤其当我们的目标不是封闭的单体应用，而是让不同研究小组能够发布、组合、按需派生（fork）高性能模块的**可组合生态系统**时，能够同时兼顾强大包管理系统（Cargo）与无垃圾回收（GC）束缚的极致 CPU 多线程控制的 Rust，成为了现阶段最具说服力的基石。
 
-即便在 AI 可以快速编写代码的时代，让 AI 直接为大型软件生成机器码也并不可行。原因在于**生成代码容易，验证代码正确性却极难**；强大的类型系统、系统性的自动化测试与高精度基准对照（oracle），乃至未来的形式化证明，其价值反而在不断上升。人类研究者的核心工作正在从逐行追踪代码细节，转向设计能够支撑整个生态的公共抽象（例如线程团队管理基座 `threadteam` 与松耦合的数值计算栈），并牢牢把控科学问题设定与验证标准。
+即便在 AI 可以快速编写代码的时代，让 AI 直接为大型软件生成机器码也并不可行。原因在于**生成代码容易，验证代码正确性却极难**；强大的类型系统、系统性的自动化测试与高精度基准对照（oracle），乃至未来的形式化证明，其价值反而在不断上升。人类研究者的核心工作正在从逐行追踪代码细节，转向设计能够支撑整个生态的公共抽象（例如线程团队管理基座 [`threadteam`](https://github.com/tensor4all/threadteam-rs) 与松耦合的数值计算栈），并牢牢把控科学问题设定与验证标准。
 
-为了持续运转由数十个相互依赖的代码仓库组成的生态，我们目前在自建 Matrix 服务器上运行着按上下文与职责划分为五层的 `agent-swarm`，将跨供应商异构模型的交叉审查（cross-review）与自动化门禁结合起来推进开发。当软件开发速度实现规模化扩展之后，新的瓶颈正在转向用于可复现性能评测的多样化物理实机，以及更重要的，能够连同第一性原理计算等实际应用一起互补共建的开放开发者社区。Rust 本身也并非终点；只要把算法、清晰规范、完备测试套件与局部形式化证明作为可迁移资产沉淀下来，五到十年后面对下一代新语言时，我们同样可以借助 AI 将整个生态平滑迁移过去。
+为了持续运转由数十个相互依赖的代码仓库组成的生态，我们目前在自建 Matrix 服务器上运行着按上下文与职责划分为五层的 [`agent-swarm`](https://github.com/shinaoka/agent-swarm)，将跨供应商异构模型的交叉审查（cross-review）与自动化门禁结合起来推进开发。当软件开发速度实现规模化扩展之后，新的瓶颈正在转向用于可复现性能评测的多样化物理实机，以及更重要的，能够连同第一性原理计算等实际应用一起互补共建的开放开发者社区。Rust 本身也并非终点；只要把算法、清晰规范、完备测试套件与局部形式化证明作为可迁移资产沉淀下来，五到十年后面对下一代新语言时，我们同样可以借助 AI 将整个生态平滑迁移过去。
 
 ---
 
@@ -78,10 +78,10 @@ lang_switcher: "**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugiju
 
 更关键的是，我们没有把 `tenferro` 做成包揽一切的庞大单体框架。在 `tenferro` 之下，是一系列对 `tenferro` 零依赖、各自独立的小型高性能 crate：
 
-- **[`colmat-rs`](https://github.com/tensor4all/colmat-rs)**：纯 Rust 稠密与稀疏矩阵线性代数库（派生自 `faer`）
-- **`strided-rs`**：通用的带步长（strided）多维数组视图与轴置换
-- **`tcontract-rs` / `cpueinsum-rs`**：免显式转置的张量缩并及多项 einsum 核心算子
-- **`tlinalg-rs`**：批处理 SVD、QR 与厄米矩阵本征值分解
+- **[`colmat-rs`](https://github.com/tensor4all/colmat-rs)**：纯 Rust 稠密与稀疏矩阵线性代数库（派生自 [`faer`](https://codeberg.org/sarah-quinones/faer)）
+- **[`strided-rs`](https://github.com/tensor4all/strided-rs)**：通用的带步长（strided）多维数组视图与轴置换
+- **[`tcontract-rs`](https://github.com/tensor4all/tcontract-rs) / [`cpueinsum-rs`](https://github.com/tensor4all/cpueinsum-rs)**：免显式转置的张量缩并及多项 einsum 核心算子
+- **[`tlinalg-rs`](https://github.com/tensor4all/tlinalg-rs)**：批处理 SVD、QR 与厄米矩阵本征值分解
 
 只要用户愿意，完全可以跳过 `tenferro`，直接组合或派生改造这些底层 crate。这种松耦合、可自由拆装的分层结构，才是契合 AI 时代的科学计算基础设施形态。
 
@@ -90,7 +90,7 @@ lang_switcher: "**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugiju
 归纳起来，我对科学计算基础语言的要求集中在以下两点：
 
 1. **能够支撑可组合生态系统的包管理机制**  
-   小型研究团队能轻松发布独立组件，其他人能将其组合演进。将这种开发范式普及到科学计算界，是 Julia 极具革命性的贡献。Rust 借助 Cargo 与 crates.io 完整继承了这一优势，同时还具备多 crate 工作区（workspace）统一管理以及终端即时 `cargo publish` 等更适合大规模多仓库协作的能力。
+   小型研究团队能轻松发布独立组件，其他人能将其组合演进。将这种开发范式普及到科学计算界，是 Julia 极具革命性的贡献。Rust 借助 Cargo 与 [crates.io](https://crates.io/) 完整继承了这一优势，同时还具备多 crate 工作区（workspace）统一管理以及终端即时 `cargo publish` 等更适合大规模多仓库协作的能力。
 2. **能够把 CPU 多线程性能压榨到极致**  
    GPU 固然重要，但在科学计算中 CPU 性能至今依然至关重要；而且 GPU 计算主要通过调用 CUDA 或 ROCm 等底层运行时完成，与上层宿主语言的选择相对独立。相比之下，CPU 多线程执行则要求语言绝不能受垃圾回收（GC）停顿的掣肘，并且必须能对线程绑核与调度进行极致精细的控制。
 
@@ -112,7 +112,7 @@ lang_switcher: "**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugiju
 
 当然，这绝不是说“只要用 Rust 写就会自动变快”。恰恰相反，Rust 生态自身也缺乏面向 HPC 的并行执行基座，这一块必须由我们自己补齐。
 
-在 Rust 中，并行计算库并非语言规范的一部分。事实标准库 Rayon 虽然在通用工作窃取（work-stealing）并行上很顺手，却无法满足 HPC 所需的精细控制，例如“把哪个线程绑定到哪颗物理核心”、“如何将线程划分为子团队并在多次调用之间保持复用”，以及“共享计算节点上空闲线程如何分段等待”。
+在 Rust 中，并行计算库并非语言规范的一部分。事实标准库 [Rayon](https://github.com/rayon-rs/rayon) 虽然在通用工作窃取（work-stealing）并行上很顺手，却无法满足 HPC 所需的精细控制，例如“把哪个线程绑定到哪颗物理核心”、“如何将线程划分为子团队并在多次调用之间保持复用”，以及“共享计算节点上空闲线程如何分段等待”。
 
 因此，在 **[`tensor4all`](https://tensor4all.org/)**（2026 年 1 月正式启动纯 Rust 栈建设，目前已成长为涵盖 56 个代码仓库、150 多个 crate 的[纯 Rust 数值计算栈](https://tensor4all.org/tensor4all-meta/stack/)）中，我们做出的最重要的一项架构决策，就是把线程管理单独拆出来，做成独立的公共基础库 **[`threadteam`](https://github.com/tensor4all/threadteam-rs)**。我们希望它未来在 Rust 中扮演某种程度上类似于 OpenMP 的角色，不仅服务于我们自己的生态，也能被任何外部数值计算库独立调用。由于它不持有进程级全局线程池，在 MPI 环境或被其他语言运行时调用时都不会产生冲突。
 
@@ -146,12 +146,12 @@ lang_switcher: "**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugiju
 
 科学计算圈子里常能听到一种观点：“人类写的代码值得信赖，AI 写的代码让人不放心。”我对这种二元对立颇感不以为然。哪怕是人类亲手编写的代码，也不可能靠肉眼穷尽所有执行路径与输入组合，现实中测试覆盖不足便投入科研使用的代码比比皆是。“出自人类之手”本身从来就不是代码质量的保证书。
 
-不妨看一个颇具代表性的实例。在开发对标 SciPy 科学计算例程的纯 Rust 项目 [`tenferro-sci-rs`](https://github.com/tensor4all/tenferro-sci-rs) 时，我们从 SciPy（特殊函数库 `xsf` 与 `scipy.optimize`）、任意精度库 `mpmath` 以及官方参考表 `scipy/xsref` 中提取大规模数值基准，进行机械化的交叉比对测试。结果不仅抓出了我们移植侧的缺陷，**连作为参照标准的既有成熟库与官方参考数据本身也被查出了不少问题**（完整证据公开记录在 [`docs/upstream-issues.md`](https://github.com/tensor4all/tenferro-sci-rs/blob/main/docs/upstream-issues.md)）：
+不妨看一个颇具代表性的实例。在开发对标 SciPy 科学计算例程的纯 Rust 项目 [`tenferro-sci-rs`](https://github.com/tensor4all/tenferro-sci-rs) 时，我们从 SciPy（特殊函数库 [`xsf`](https://github.com/scipy/xsf) 与 `scipy.optimize`）、任意精度库 [`mpmath`](https://github.com/mpmath/mpmath) 以及官方参考表 [`scipy/xsref`](https://github.com/scipy/xsref) 中提取大规模数值基准，进行机械化的交叉比对测试。结果不仅抓出了我们移植侧的缺陷，**连作为参照标准的既有成熟库与官方参考数据本身也被查出了不少问题**（完整证据公开记录在 [`docs/upstream-issues.md`](https://github.com/tensor4all/tenferro-sci-rs/blob/main/docs/upstream-issues.md)）：
 
 - **高精度参考工具与参考表自身的精度丢失**：我们发现 `mpmath` 的 Hurwitz zeta 函数 `mp.zeta(s, a)` 在极小值区间会丧失相对精度，上报上游后已获修复（[mpmath/mpmath#1198](https://github.com/mpmath/mpmath/issues/1198)、[PR #1199](https://github.com/mpmath/mpmath/pull/1199)）。此外，`scipy/xsref` 中 `beta` 与 `betaln` 的 54 行参考数据由于使用固定工作精度（`dps=100`）生成，在两个参数指数相差悬殊时算出了错误的参考值，导致容差被拟合为 `1.0` 甚至 `inf`，使回归测试在该区间形同虚设。
 - **SciPy 侧的边界情况、灾难性抵消与溢出**：在复数超几何函数 `2F1` 与 Kummer 合流超几何函数 `1F1` 中，机械化测试捕获了变换公式的剧烈有效数字抵消（例如真值为 `-5.698 + 5.244i` 的输入，SciPy 1.16.3 返回了 `1.23e26 + 2.03e26i`；参见 [scipy/xsf#463](https://github.com/scipy/xsf/issues/463)、[tenferro-sci-rs#353](https://github.com/tensor4all/tenferro-sci-rs/issues/353)）、在 `|Re z| >= 710` 本应为有限值处因分别计算 `exp(z)` 与 `exp(-z)` 相乘而返回 `NaN`（`inf * 0`）的问题（[tenferro-sci-rs#175](https://github.com/tensor4all/tenferro-sci-rs/issues/175)），以及 `scipy.optimize` 数值微分和单变量极小化在浮点数上限附近的溢出与导数符号翻转等边界缺陷。
 
-仅仅与既有实现核对一致，并不能完全保证正确性。至于在前沿探索中（例如全新的微扰论计算，世上还没有人知道标准答案的问题）使用新代码的不安感固然真实存在，但人类肉眼读一遍复杂代码也同样无法担保其绝对无误，两者的本质并无不同。真正关键的不在于是谁敲下了键盘，而在于我们是否系统、持续地运行着海量边界输入、精度检查、溢出检查、稳态零堆内存分配测试，以及像 `colmat` 每晚在 CI 中跑满 LAPACK 3.12 全部 16 大类官方测试套件那样的严格验证。
+仅仅与既有实现核对一致，并不能完全保证正确性。至于在前沿探索中（例如全新的微扰论计算，世上还没有人知道标准答案的问题）使用新代码的不安感固然真实存在，但人类肉眼读一遍复杂代码也同样无法担保其绝对无误，两者的本质并无不同。真正关键的不在于是谁敲下了键盘，而在于我们是否系统、持续地运行着海量边界输入、精度检查、溢出检查、稳态零堆内存分配测试，以及像 `colmat` 每晚在 CI 中跑满 [LAPACK 3.12 全部 16 大类官方测试套件](https://github.com/tensor4all/colmat-rs/blob/main/docs/lapack-validation.md)那样的严格验证。
 
 在排查并发现上游项目缺陷的过程中，我最近还有一点深切体会：如果上游项目采取拒绝或限制由 AI 撰写 Issue 等贡献的策略，那么即便发现了真问题，想要回馈上游也会变得非常困难。在我们如今的开发流程里，GitHub 的 Issue 与 Pull Request 早已不再是纯靠人工手写、只供人眼阅读的文字材料，而是承载精确复现条件与验证数据、主要面向 AI 智能体读写处理的交互接口。当然，每位开源维护者与开发者都有各自的立场和考量，不可能把同一种工作方式强加给所有人；但坦率地说，如今我反而更信赖那些以 AI 为基础并配合严格机械化验证持续运转的软件，也越来越觉得与共享这一前提的开发者通过 AI 协同沟通要高效得多。
 
@@ -169,7 +169,7 @@ lang_switcher: "**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugiju
 
 无论测试写得多么完备，单靠测试在原理上都无法证明程序对一切可能输入均正确。因此我认为，科学计算库长远来看应当逐步引入**形式化证明（Formal Verification）**。
 
-未来随着 AI 编写形式化证明的能力增强、综合开销降低，用形式化语言规定代码必须满足的数学与结构性质，并由机器自动核验“所想的规范与源代码的实际行为是否严格一致”，将变得切实可行。当然，“形式化写出的规范本身是否真正符合我们想解决的物理问题”这一层依然需要人类深入推敲，由此构成人类物理直觉与机器数学证明的双重把关。在 `tensor4all` 中，我们已经开始在局部组件上开展尝试，例如在 `colmat-next` 中使用 Kani 进行模型检验，以及在 `tenferro` 中使用 Creusot 对连续可变缓冲区切分进行形式化证明。
+未来随着 AI 编写形式化证明的能力增强、综合开销降低，用形式化语言规定代码必须满足的数学与结构性质，并由机器自动核验“所想的规范与源代码的实际行为是否严格一致”，将变得切实可行。当然，“形式化写出的规范本身是否真正符合我们想解决的物理问题”这一层依然需要人类深入推敲，由此构成人类物理直觉与机器数学证明的双重把关。在 `tensor4all` 中，我们已经开始在局部组件上开展尝试，例如在 [`colmat-next`](https://github.com/tensor4all/colmat-next-rs) 中使用 [Kani](https://github.com/model-checking/kani) 进行模型检验，以及在 `tenferro` 中使用 [Creusot](https://github.com/creusot-rs/creusot) 对连续可变缓冲区切分进行形式化证明。
 
 ---
 
@@ -185,7 +185,7 @@ lang_switcher: "**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugiju
 
 ![自建 Matrix 服务器上的 Agent Swarm 五层架构](/assets/images/agent-swarm/agent-swarm-hierarchy-zh.svg)
 
-目前的运行体系由以下五层组成，底层通信采用开放的去中心化聊天协议 **Matrix**，通过我们自建的服务器实现所有智能体与人类之间的协同交互：
+目前的运行体系由以下五层组成，底层通信采用开放的去中心化聊天协议 **[Matrix](https://matrix.org/)**，通过我们自建的服务器实现所有智能体与人类之间的协同交互：
 
 1. **人类研究者（品冈）**：负责设定科学问题，并对总体架构做出最终拍板。
 2. **面向人类的接口会话（ChatGPT/GPT 或 Claude 等高能力模型）**：结合过往对话历史与架构决策背景，置于人类与 Superagent 之间，负责捕捉并纠正下达指令与上传汇报之间的偏差、矛盾或遗漏。
@@ -203,7 +203,7 @@ lang_switcher: "**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugiju
 
 ### 共同判断标准与跨模型家族的交叉审查
 
-为了避免智能体各自为政，除各仓库自身的 README 外，我们还维护了一套所有仓库共同引用的独立通用智能体规则库（`tensor4all-agent-rules`），同时 Superagent 与 Lead 还能查阅汇集了我过往架构决策的文档库。对于难度特别高的新架构设计，我会在 Swarm 日常会话之外单独开启独立的 Claude 或 GPT 会话进行深入推敲；等设计彻底定型后创建 GitHub Issue 交给 Agent Swarm，由 Swarm 接手后续的任务拆解、实现、审查与验证。
+为了避免智能体各自为政，除各仓库自身的 README 外，我们还维护了一套所有仓库共同引用的独立通用智能体规则库（[`tensor4all-agent-rules`](https://github.com/tensor4all/tensor4all-agent-rules)），同时 Superagent 与 Lead 还能查阅汇集了我过往架构决策的文档库。对于难度特别高的新架构设计，我会在 Swarm 日常会话之外单独开启独立的 Claude 或 GPT 会话进行深入推敲；等设计彻底定型后创建 GitHub Issue 交给 Agent Swarm，由 Swarm 接手后续的任务拆解、实现、审查与验证。
 
 在模型选型与成本控制方面，我们组合使用了多种订阅服务与 API，并将 **DeepSeek V4.1 Flash** 作为主力 Worker 模型之一。它价格极其低廉且具备相当扎实的智能水平，非常适合常驻运行 10 到 20 个并发智能体。单个模型难免出错，我们通过上层接口会话、自动化验证门禁，以及**不同模型家族之间的强制交叉审查**来加以弥补。
 
@@ -244,7 +244,7 @@ lang_switcher: "**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugiju
 
 无论 AI 让编码速度提升了多少，提出多样化的物理与计算科学问题、构思全新的算法，以及在不同超级计算机实机环境上检验软件表现，都绝不是某一位学者或某一个课题组能够独立包揽的。参与和协作的形式也完全不必拘泥于一种：有人共同维护核心 crate，有人在自己的应用研究中实际跑起来并反馈性能瓶颈，有人在栈顶构建新领域的算法库，也有人直接派生代码去探索新想法。
 
-正因如此，`tensor4all` 不仅在 GitHub 上开放代码，更花大力气培育[开放的国际开发者社区](https://tensor4all.org/community.html)。目前已有欧洲与亚洲的 5 个研究团队作为长期核心团队深度参与，各仓库的维护者也分布在多家机构之中。通过开放 Matrix 空间里的日常交流、每月一次的线上开发者例会，以及线下的研讨会与工作坊，我们把人类与 AI 智能体协同开发的规则以及学术贡献归属（引用规范与代码溯源机制）一并在社区内透明共享。更进一步，我也希望能超越 `tensor4all` 自身的范畴，推动尚在成长中的 **Rust 科学计算与 HPC 开发者社区**在国内外不断壮大。
+正因如此，`tensor4all` 不仅在 GitHub 上开放代码，更花大力气培育[开放的国际开发者社区](https://tensor4all.org/community.html)。目前已有欧洲与亚洲的 5 个研究团队作为长期核心团队深度参与，各仓库的维护者也分布在多家机构之中。通过[开放 Matrix 空间](https://tensor4all.org/matrix.html)里的日常交流、每月一次的线上开发者例会，以及线下的研讨会与工作坊，我们把人类与 AI 智能体协同开发的规则以及学术贡献归属（引用规范与代码溯源机制）一并在社区内透明共享。更进一步，我也希望能超越 `tensor4all` 自身的范畴，推动尚在成长中的 **Rust 科学计算与 HPC 开发者社区**在国内外不断壮大。
 
 正因为进入了 AI 能够代写单个具体程序的时代，我更加期待：相比各自封闭写出一套程序，去构建能够承载众多研究者的公共基础设施与开放开发者社区这件事本身，今后能够作为研究者的重要学术贡献获得更加公正的认可与评价。
 
@@ -269,7 +269,7 @@ Rust 是在生成式 AI 普及之前面向人类程序员设计的语言。它�
 
 昨天（2026 年 12 月 30 日）刚刚发生的一个实例，直观展示了在与 AI 协同时，从发现外部科研应用痛点、定位根因、修改验证、发布新版本到通知用户的完整闭环能够缩短到何种程度。
 
-我在阅读麻省理工学院（MIT）团队一篇关于 Usadel 方程的论文（`arXiv:2612.27507`）时，注意到他们使用的是旧版 `SparseIR.jl` v1.1.4，文中报告高精度 IR 基组初始化耗时约 100 秒。我在手头的 Apple M5 Max（单线程、与论文相同的 60 个基函数设置）上重新实测：v1.1.4 耗时约 17 秒，v1.2.1 约 0.7 秒，而 v2.4.0 仅需约 0.06 秒（注：v1.1.4 与 v2.4.0 内部的精度切换阈值不同，因此不能把约 270 倍直接当作同精度对比；在两者均采用 double-double 精度的另一组参数下，加速比约为 95 倍）。
+我在阅读麻省理工学院（MIT）团队一篇关于 Usadel 方程的论文（[`arXiv:2612.27507`](https://arxiv.org/abs/2612.27507)）时，注意到他们使用的是旧版 [`SparseIR.jl`](https://github.com/SpM-lab/SparseIR.jl) v1.1.4，文中报告高精度 IR 基组初始化耗时约 100 秒。我在手头的 Apple M5 Max（单线程、与论文相同的 60 个基函数设置）上重新实测：v1.1.4 耗时约 17 秒，v1.2.1 约 0.7 秒，而 v2.4.0 仅需约 0.06 秒（注：v1.1.4 与 v2.4.0 内部的精度切换阈值不同，因此不能把约 270 倍直接当作同精度对比；在两者均采用 double-double 精度的另一组参数下，加速比约为 95 倍）。
 
-进一步排查上游 `Usadel.jl` 尚未升级到 v2 的原因之一，是 v1 中使用的内部接口 `matrix_svd` 在 v2 中被移除了。于是我们在当天之内补齐了公开接口 `fit_matrix(sampling)` 与 `size(basis.u, 1)` 的支持，完善了单元测试与 [v1→v2 迁移指南](https://spm-lab.github.io/SparseIR.jl/stable/migration/)，合并 [Issue #187](https://github.com/SpM-lab/SparseIR.jl/issues/187) / [PR #188](https://github.com/SpM-lab/SparseIR.jl/pull/188) 并于同日发布 [v2.5.0 版本](https://github.com/SpM-lab/SparseIR.jl/releases/tag/v2.5.0)，随后将复测数据与迁移方法通过邮件告知了论文作者（作者侧是否实际迁移尚未确认）。
+进一步排查上游 [`Usadel.jl`](https://github.com/qnngroup/Usadel.jl) 尚未升级到 v2 的原因之一，是 v1 中使用的内部接口 `matrix_svd` 在 v2 中被移除了。于是我们在当天之内补齐了公开接口 `fit_matrix(sampling)` 与 `size(basis.u, 1)` 的支持，完善了单元测试与 [v1→v2 迁移指南](https://spm-lab.github.io/SparseIR.jl/stable/migration/)，合并 [Issue #187](https://github.com/SpM-lab/SparseIR.jl/issues/187) / [PR #188](https://github.com/SpM-lab/SparseIR.jl/pull/188) 并于同日发布 [v2.5.0 版本](https://github.com/SpM-lab/SparseIR.jl/releases/tag/v2.5.0)，随后将复测数据与迁移方法通过邮件告知了论文作者（作者侧是否实际迁移尚未确认）。
 </div>
