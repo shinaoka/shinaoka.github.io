@@ -70,4 +70,16 @@ expected_blog_pages.each do |slug|
   )
 end
 
+[
+  "agentic-ai-to-rust-de-kagakugijutsukeisan-1nen-ja",
+  "one-year-of-scientific-computing-with-agentic-ai-and-rust",
+  "agentic-ai-and-rust-scientific-computing-one-year-zh"
+].each do |slug|
+  article_html = read_file(File.join(site_root, "blog", slug, "index.html"))
+  assert(article_html, "missing generated HTML for #{slug}")
+  lang_pos = article_html.index("page__lang-switcher")
+  toc_pos = article_html.index('<nav class="toc">')
+  assert(lang_pos && toc_pos && lang_pos < toc_pos, "language switcher should appear above TOC for #{slug}")
+end
+
 puts "verify_blog_section: OK"
