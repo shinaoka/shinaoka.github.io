@@ -7,9 +7,8 @@ excerpt: "AIエージェントと自然言語で協働する研究スタイル�
 permalink: /blog/agentic-ai-to-rust-de-kagakugijutsukeisan-1nen-ja/
 toc: true
 toc_label: "目次"
+lang_switcher: "**言語:** 日本語 / [English](/blog/one-year-of-scientific-computing-with-agentic-ai-and-rust/) / [简体中文](/blog/agentic-ai-and-rust-scientific-computing-one-year-zh/)"
 ---
-
-**言語:** 日本語 / [English](/blog/one-year-of-scientific-computing-with-agentic-ai-and-rust/) / [简体中文](/blog/agentic-ai-and-rust-scientific-computing-one-year-zh/)
 
 ## まとめ
 

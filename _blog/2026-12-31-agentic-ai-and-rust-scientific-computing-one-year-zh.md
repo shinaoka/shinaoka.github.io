@@ -7,9 +7,8 @@ excerpt: "当使用自然语言与 AI 编程智能体协同研究成为日常，
 permalink: /blog/agentic-ai-and-rust-scientific-computing-one-year-zh/
 toc: true
 toc_label: "目录"
+lang_switcher: "**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugijutsukeisan-1nen-ja/) / [English](/blog/one-year-of-scientific-computing-with-agentic-ai-and-rust/) / 简体中文"
 ---
-
-**语言：** [日本語](/blog/agentic-ai-to-rust-de-kagakugijutsukeisan-1nen-ja/) / [English](/blog/one-year-of-scientific-computing-with-agentic-ai-and-rust/) / 简体中文
 
 ## 总结
 

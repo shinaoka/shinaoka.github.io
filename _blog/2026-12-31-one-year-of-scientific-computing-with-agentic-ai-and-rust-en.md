@@ -7,9 +7,8 @@ excerpt: "Working with AI coding agents in natural language has changed the rela
 permalink: /blog/one-year-of-scientific-computing-with-agentic-ai-and-rust/
 toc: true
 toc_label: "Contents"
+lang_switcher: "**Language:** [日本語](/blog/agentic-ai-to-rust-de-kagakugijutsukeisan-1nen-ja/) / English / [简体中文](/blog/agentic-ai-and-rust-scientific-computing-one-year-zh/)"
 ---
-
-**Language:** [日本語](/blog/agentic-ai-to-rust-de-kagakugijutsukeisan-1nen-ja/) / English / [简体中文](/blog/agentic-ai-and-rust-scientific-computing-one-year-zh/)
 
 ## Summary
 
