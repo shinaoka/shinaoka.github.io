@@ -85,16 +85,18 @@ Equally important, `tenferro` is deliberately not designed as a monolithic mega-
 
 Whenever users want, they can skip `tenferro` entirely and combine or fork these lower-level crates directly. A loosely coupled, composable stack of small pieces fits AI-era scientific computing far better than an all-or-nothing framework.
 
-### Two Requirements for a Scientific Computing Foundation
+### Three Requirements for a Scientific Computing Foundation
 
-All of this boils down to two requirements for a foundational language in scientific computing:
+All of this boils down to three requirements for a foundational language in AI-era scientific computing:
 
-1. **A package system capable of sustaining a composable ecosystem.**  
+1. **A package system capable of sustaining a composable ecosystem.**
    Small research groups must be able to publish independent building blocks that others can recombine. Pioneering this development style in scientific computing was one of Julia's genuinely revolutionary contributions. Rust inherits that strength through Cargo and [crates.io](https://crates.io/), while adding multi-crate workspace management and instant terminal publishing via `cargo publish` that scale smoothly to large multi-repository projects.
-2. **The ability to push multi-threaded CPU performance to its limit.**  
+2. **Large-scale development scalability through a strong type system and ownership.**
+   When multiple AI agents concurrently modify code spanning dozens of crates, trait bounds, algebraic data types, ownership and borrowing checks, and static thread-safety guarantees via `Send` and `Sync` act as machine-enforced contracts across component boundaries. Catching interface mismatches and data races immediately at compile time, rather than waiting until a specific runtime path happens to execute as in dynamic languages, is a crucial prerequisite for scaling AI-driven development (though in scientific computing, passing type checks is still only a necessary condition; verifying numerical accuracy and performance requires the dedicated mechanisms discussed in Section 4).
+3. **The ability to push multi-threaded CPU performance to its limit.**
    GPUs are vital, of course, yet CPU performance remains critical across scientific computing. Moreover, GPU execution mostly calls underlying vendor runtimes such as CUDA or ROCm, making it relatively independent of the host language. Multi-threaded CPU execution, by contrast, requires zero garbage-collection (GC) pauses and fine-grained control over thread placement and scheduling.
 
-Right now, Rust is the only language I see that can credibly satisfy both requirements at once.
+Right now, Rust is the only language I see that can credibly satisfy all three requirements at once: a strong package ecosystem, scalability through types and ownership, and uncompromising multi-threaded CPU control.
 
 ### Addressing the Question: "Isn't C++ the Standard for HPC?"
 
@@ -103,6 +105,8 @@ At this point, many HPC practitioners will naturally ask: "In HPC, isn't C++ the
 I am well aware that C++ currently dominates HPC, and I have no intention whatsoever of rejecting C++ interoperability or low-level GPU ecosystems like CUDA. In fact, our stack dynamically loads runtimes such as CUDA and MPI at execution time and exposes C ABIs so our libraries can be called cleanly from C, C++, and Fortran.
 
 The main reason I still do not choose C++ as our foundational language is the absence of a single unified package manager and build system. C++ has multiple competing build and packaging tools, and whenever a research group tries to publish a library for other groups to consume with transitive dependencies, it becomes exceedingly difficult to provide a build setup that works robustly across diverse environments without friction for downstream users. I felt that friction firsthand for years while maintaining C++ numerical libraries.
+
+Some also argue that because modern AI agents can resolve dependencies and compile repositories pulled straight from GitHub on your behalf, lacking a unified package manager is no longer a real problem. If all you want is to build an existing standalone application once on your own machine and run it, that is indeed true much more often today. In a living ecosystem, however, where multiple research groups continuously update and recombine dozens of interdependent libraries and AI agents themselves run hundreds of cross-repository builds and verification checks every day, having AI improvise ad-hoc build fixes per environment does not scale in either reproducibility or cost. Deterministic dependency resolution through a proper package manager is what frees AI capacity from babysitting build scripts so it can focus on algorithms, optimization, and verification.
 
 Knowing full well that C++ is today's mainstream in HPC, if we are going to build a new composable ecosystem together with AI agents, I want to help pioneer the adoption of Rust in HPC.
 
