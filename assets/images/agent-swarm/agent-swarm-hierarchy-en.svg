@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 578" width="780" height="578" role="img" aria-label="5-layer Agent Swarm architecture over a self-hosted Matrix server" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="780" height="578" fill="#ffffff"/>
+  <defs>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563a8"/>
+    </marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f4b"/>
+    </marker>
+    <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a15c07"/>
+    </marker>
+    <marker id="ah-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52606d"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="24" y="32" font-size="18" font-weight="700" fill="#2563a8">5-Layer Agent Swarm Architecture (Splitting Context and Responsibility)</text>
+
+  <!-- Tier 1: Human -->
+  <rect x="95" y="50" width="360" height="56" rx="10" fill="#f8fafc" stroke="#1f2933" stroke-width="1.6"/>
+  <text x="275" y="74" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="middle">1. Human Researcher</text>
+  <text x="275" y="94" font-size="12" fill="#52606d" text-anchor="middle">Problem formulation and final high-level design decisions</text>
+
+  <!-- Arrow 1 <-> 2 -->
+  <line x1="263" y1="108" x2="263" y2="128" stroke="#2563a8" stroke-width="1.8" marker-end="url(#ah-blue)"/>
+  <line x1="287" y1="130" x2="287" y2="110" stroke="#2563a8" stroke-width="1.8" marker-end="url(#ah-blue)"/>
+
+  <!-- Tier 2: Human-facing session -->
+  <rect x="48" y="132" width="454" height="62" rx="10" fill="#e8f0fa" stroke="#2563a8" stroke-width="1.6"/>
+  <text x="275" y="157" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="middle">2. Human-Facing Session (GPT / Claude)</text>
+  <text x="275" y="178" font-size="11.5" fill="#52606d" text-anchor="middle">Holds past context and big picture; catches mismatches and oversights</text>
+
+  <!-- Matrix Server Frame -->
+  <rect x="20" y="244" width="510" height="314" rx="14" fill="#f8fbff" stroke="#2563a8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="34" y="234" width="226" height="21" rx="5" fill="#2563a8"/>
+  <text x="147" y="248.5" font-size="11.2" font-weight="700" fill="#ffffff" text-anchor="middle">Self-Hosted Matrix Server (Rooms)</text>
+
+  <!-- Arrow 2 <-> 3 -->
+  <line x1="296" y1="196" x2="296" y2="262" stroke="#2563a8" stroke-width="1.8" marker-end="url(#ah-blue)"/>
+  <line x1="320" y1="264" x2="320" y2="198" stroke="#2563a8" stroke-width="1.8" marker-end="url(#ah-blue)"/>
+  <text x="288" y="220" font-size="11" fill="#2563a8" text-anchor="end">Instructions</text>
+  <text x="328" y="220" font-size="11" fill="#2563a8" text-anchor="start">Reports &amp; checks</text>
+
+  <!-- Tier 3: Superagent -->
+  <rect x="48" y="266" width="454" height="58" rx="10" fill="#e8f0fa" stroke="#2563a8" stroke-width="1.6"/>
+  <text x="275" y="290" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="middle">3. Superagent</text>
+  <text x="275" y="310" font-size="11.5" fill="#52606d" text-anchor="middle">Oversees ecosystem, manages Leads, coordinates cross-repo dependencies</text>
+
+  <!-- Fan-out arrows 3 <-> 4 -->
+  <path d="M180 324 L112 354" fill="none" stroke="#1a7f4b" stroke-width="1.7" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+  <path d="M275 324 L275 354" fill="none" stroke="#1a7f4b" stroke-width="1.7" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+  <path d="M370 324 L438 354" fill="none" stroke="#1a7f4b" stroke-width="1.7" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+
+  <!-- Tier 4: Lead agents -->
+  <rect x="38" y="358" width="148" height="64" rx="9" fill="#e6f4ec" stroke="#1a7f4b" stroke-width="1.5"/>
+  <text x="112" y="381" font-size="13.5" font-weight="700" fill="#1f2933" text-anchor="middle">4. Lead A</text>
+  <text x="112" y="399" font-size="10.8" fill="#52606d" text-anchor="middle">Threads &amp; dense LA</text>
+  <text x="112" y="414" font-size="10.3" fill="#1a7f4b" text-anchor="middle">Upstream / downstream sync</text>
+
+  <rect x="201" y="358" width="148" height="64" rx="9" fill="#e6f4ec" stroke="#1a7f4b" stroke-width="1.5"/>
+  <text x="275" y="381" font-size="13.5" font-weight="700" fill="#1f2933" text-anchor="middle">4. Lead B</text>
+  <text x="275" y="399" font-size="10.8" fill="#52606d" text-anchor="middle">Runtime &amp; SciPy layer</text>
+  <text x="275" y="414" font-size="10.3" fill="#1a7f4b" text-anchor="middle">Task split &amp; worker dispatch</text>
+
+  <rect x="364" y="358" width="148" height="64" rx="9" fill="#e6f4ec" stroke="#1a7f4b" stroke-width="1.5"/>
+  <text x="438" y="381" font-size="13.5" font-weight="700" fill="#1f2933" text-anchor="middle">4. Lead C ...</text>
+  <text x="438" y="399" font-size="10.8" fill="#52606d" text-anchor="middle">Tensor NW &amp; apps</text>
+  <text x="438" y="414" font-size="10.3" fill="#1a7f4b" text-anchor="middle">Progress &amp; verification</text>
+
+  <!-- Arrows 4 <-> 5 -->
+  <line x1="112" y1="424" x2="112" y2="448" stroke="#1a7f4b" stroke-width="1.6" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+  <line x1="275" y1="424" x2="275" y2="448" stroke="#1a7f4b" stroke-width="1.6" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+  <line x1="438" y1="424" x2="438" y2="448" stroke="#1a7f4b" stroke-width="1.6" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+
+  <!-- Tier 5: Workers -->
+  <rect x="38" y="452" width="474" height="94" rx="10" fill="#ffffff" stroke="#1a7f4b" stroke-width="1.5"/>
+  <text x="275" y="472" font-size="13.5" font-weight="700" fill="#1f2933" text-anchor="middle">5. Workers (10 to 20 Concurrent Agents)</text>
+
+  <rect x="48" y="482" width="104" height="54" rx="7" fill="#f5f7fa" stroke="#9aa5b1" stroke-width="1.2"/>
+  <text x="100" y="503" font-size="11.5" font-weight="700" fill="#1f2933" text-anchor="middle">Design &amp; Audit</text>
+  <text x="100" y="521" font-size="10.2" fill="#52606d" text-anchor="middle">Dedicated workers</text>
+
+  <rect x="161" y="482" width="112" height="54" rx="7" fill="#f5f7fa" stroke="#9aa5b1" stroke-width="1.2"/>
+  <text x="217" y="503" font-size="11.5" font-weight="700" fill="#1f2933" text-anchor="middle">Code &amp; Tests</text>
+  <text x="217" y="521" font-size="10.2" fill="#52606d" text-anchor="middle">DeepSeek V4.1 etc.</text>
+
+  <rect x="282" y="482" width="104" height="54" rx="7" fill="#f5f7fa" stroke="#9aa5b1" stroke-width="1.2"/>
+  <text x="334" y="503" font-size="11.5" font-weight="700" fill="#1f2933" text-anchor="middle">Optimization</text>
+  <text x="334" y="521" font-size="10.2" fill="#52606d" text-anchor="middle">Benchmark-driven</text>
+
+  <rect x="395" y="482" width="107" height="54" rx="7" fill="#fdf3e1" stroke="#a15c07" stroke-width="1.3"/>
+  <text x="448.5" y="503" font-size="11.5" font-weight="700" fill="#a15c07" text-anchor="middle">PR Cross-Review</text>
+  <text x="448.5" y="521" font-size="10.2" fill="#a15c07" text-anchor="middle">Different provider</text>
+
+  <!-- Right Column Box A: Hard Design Separate Session -->
+  <rect x="556" y="50" width="204" height="122" rx="10" fill="#fdf3e1" stroke="#a15c07" stroke-width="1.5"/>
+  <text x="658" y="73" font-size="12.8" font-weight="700" fill="#a15c07" text-anchor="middle">Complex Design Path</text>
+  <text x="658" y="95" font-size="11" fill="#1f2933" text-anchor="middle">Separate session outside Swarm:</text>
+  <text x="658" y="112" font-size="11" fill="#1f2933" text-anchor="middle">deep discussion w/ Claude or GPT</text>
+  <text x="658" y="134" font-size="11.2" font-weight="700" fill="#a15c07" text-anchor="middle">↓ Filed as GitHub Issue</text>
+  <text x="658" y="153" font-size="10.8" fill="#52606d" text-anchor="middle">Swarm executes &amp; verifies</text>
+
+  <!-- Arrow Human -> Hard Design -> Superagent -->
+  <line x1="457" y1="78" x2="552" y2="78" stroke="#a15c07" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah-amber)"/>
+  <path d="M658 174 L658 295 L506 295" fill="none" stroke="#a15c07" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah-amber)"/>
+
+  <!-- Right Column Box B: Shared Rules & Design Docs -->
+  <rect x="556" y="316" width="204" height="110" rx="10" fill="#f5f7fa" stroke="#52606d" stroke-width="1.4"/>
+  <text x="658" y="339" font-size="12.8" font-weight="700" fill="#1f2933" text-anchor="middle">Shared Rules &amp; Memory</text>
+  <text x="568" y="362" font-size="11" fill="#1f2933">• Org-wide agent rules</text>
+  <text x="578" y="379" font-size="10.3" fill="#52606d">(tensor4all-agent-rules)</text>
+  <text x="568" y="400" font-size="11" fill="#1f2933">• Past design decision records</text>
+  <text x="578" y="416" font-size="10.3" fill="#52606d">(read by Superagent &amp; Leads)</text>
+
+  <line x1="554" y1="384" x2="516" y2="384" stroke="#52606d" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah-slate)"/>
+
+  <!-- Right Column Box C: Cross-review & Verification Gates -->
+  <rect x="556" y="442" width="204" height="116" rx="10" fill="#fdf3e1" stroke="#a15c07" stroke-width="1.4"/>
+  <text x="658" y="465" font-size="12.8" font-weight="700" fill="#a15c07" text-anchor="middle">Cross-Review &amp; Gates</text>
+  <text x="568" y="487" font-size="11" fill="#1f2933">• Whole-diff review by a model</text>
+  <text x="578" y="503" font-size="11" fill="#1f2933">from a different provider</text>
+  <text x="578" y="520" font-size="10.3" fill="#52606d">(e.g. DeepSeek PR → GPT/Claude)</text>
+  <text x="568" y="541" font-size="11" fill="#1f2933">• Automated tests, oracles &amp; CI</text>
+
+  <line x1="554" y1="509" x2="506" y2="509" stroke="#a15c07" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah-amber)"/>
+</svg>

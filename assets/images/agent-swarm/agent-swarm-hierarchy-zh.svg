@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 578" width="780" height="578" role="img" aria-label="自建 Matrix 服务器上的 Agent Swarm 五层架构" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Hiragino Sans', 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="780" height="578" fill="#ffffff"/>
+  <defs>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563a8"/>
+    </marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f4b"/>
+    </marker>
+    <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a15c07"/>
+    </marker>
+    <marker id="ah-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52606d"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="24" y="32" font-size="18" font-weight="700" fill="#2563a8">Agent Swarm 五层架构（上下文与职责的切分）</text>
+
+  <!-- Tier 1: Human -->
+  <rect x="95" y="50" width="360" height="56" rx="10" fill="#f8fafc" stroke="#1f2933" stroke-width="1.6"/>
+  <text x="275" y="74" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="middle">1. 人类研究者</text>
+  <text x="275" y="94" font-size="12" fill="#52606d" text-anchor="middle">问题设定与最终的总体架构决策</text>
+
+  <!-- Arrow 1 <-> 2 -->
+  <line x1="263" y1="108" x2="263" y2="128" stroke="#2563a8" stroke-width="1.8" marker-end="url(#ah-blue)"/>
+  <line x1="287" y1="130" x2="287" y2="110" stroke="#2563a8" stroke-width="1.8" marker-end="url(#ah-blue)"/>
+
+  <!-- Tier 2: Human-facing session -->
+  <rect x="48" y="132" width="454" height="62" rx="10" fill="#e8f0fa" stroke="#2563a8" stroke-width="1.6"/>
+  <text x="275" y="157" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="middle">2. 面向人类的接口会话（GPT / Claude 等）</text>
+  <text x="275" y="178" font-size="11.8" fill="#52606d" text-anchor="middle">保持历史对话与全局视野 ／ 发现并纠正指令与汇报之间的偏差和遗漏</text>
+
+  <!-- Matrix Server Frame -->
+  <rect x="20" y="244" width="510" height="314" rx="14" fill="#f8fbff" stroke="#2563a8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="34" y="234" width="212" height="21" rx="5" fill="#2563a8"/>
+  <text x="140" y="248.5" font-size="11.3" font-weight="700" fill="#ffffff" text-anchor="middle">自建 Matrix 服务器（房间协同）</text>
+
+  <!-- Arrow 2 <-> 3 -->
+  <line x1="292" y1="196" x2="292" y2="262" stroke="#2563a8" stroke-width="1.8" marker-end="url(#ah-blue)"/>
+  <line x1="316" y1="264" x2="316" y2="198" stroke="#2563a8" stroke-width="1.8" marker-end="url(#ah-blue)"/>
+  <text x="283" y="220" font-size="11" fill="#2563a8" text-anchor="end">传达指令与方针</text>
+  <text x="325" y="220" font-size="11" fill="#2563a8" text-anchor="start">汇报进展与核查</text>
+
+  <!-- Tier 3: Superagent -->
+  <rect x="48" y="266" width="454" height="58" rx="10" fill="#e8f0fa" stroke="#2563a8" stroke-width="1.6"/>
+  <text x="275" y="290" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="middle">3. Superagent</text>
+  <text x="275" y="310" font-size="11.8" fill="#52606d" text-anchor="middle">统筹整个生态系统，管理多个 Lead 并协调跨仓库依赖任务</text>
+
+  <!-- Fan-out arrows 3 <-> 4 -->
+  <path d="M180 324 L112 354" fill="none" stroke="#1a7f4b" stroke-width="1.7" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+  <path d="M275 324 L275 354" fill="none" stroke="#1a7f4b" stroke-width="1.7" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+  <path d="M370 324 L438 354" fill="none" stroke="#1a7f4b" stroke-width="1.7" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+
+  <!-- Tier 4: Lead agents -->
+  <rect x="38" y="358" width="148" height="64" rx="9" fill="#e6f4ec" stroke="#1a7f4b" stroke-width="1.5"/>
+  <text x="112" y="381" font-size="13.5" font-weight="700" fill="#1f2933" text-anchor="middle">4. Lead A</text>
+  <text x="112" y="399" font-size="11" fill="#52606d" text-anchor="middle">底层・线程管理・线性代数</text>
+  <text x="112" y="414" font-size="10.5" fill="#1a7f4b" text-anchor="middle">上下游同步与协调</text>
+
+  <rect x="201" y="358" width="148" height="64" rx="9" fill="#e6f4ec" stroke="#1a7f4b" stroke-width="1.5"/>
+  <text x="275" y="381" font-size="13.5" font-weight="700" fill="#1f2933" text-anchor="middle">4. Lead B</text>
+  <text x="275" y="399" font-size="11" fill="#52606d" text-anchor="middle">运行时与 SciPy 对应层</text>
+  <text x="275" y="414" font-size="10.5" fill="#1a7f4b" text-anchor="middle">任务拆解与派发</text>
+
+  <rect x="364" y="358" width="148" height="64" rx="9" fill="#e6f4ec" stroke="#1a7f4b" stroke-width="1.5"/>
+  <text x="438" y="381" font-size="13.5" font-weight="700" fill="#1f2933" text-anchor="middle">4. Lead C ...</text>
+  <text x="438" y="399" font-size="11" fill="#52606d" text-anchor="middle">张量网络与应用代码群</text>
+  <text x="438" y="414" font-size="10.5" fill="#1a7f4b" text-anchor="middle">进度追踪与验证把关</text>
+
+  <!-- Arrows 4 <-> 5 -->
+  <line x1="112" y1="424" x2="112" y2="448" stroke="#1a7f4b" stroke-width="1.6" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+  <line x1="275" y1="424" x2="275" y2="448" stroke="#1a7f4b" stroke-width="1.6" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+  <line x1="438" y1="424" x2="438" y2="448" stroke="#1a7f4b" stroke-width="1.6" marker-start="url(#ah-green)" marker-end="url(#ah-green)"/>
+
+  <!-- Tier 5: Workers -->
+  <rect x="38" y="452" width="474" height="94" rx="10" fill="#ffffff" stroke="#1a7f4b" stroke-width="1.5"/>
+  <text x="275" y="472" font-size="13.5" font-weight="700" fill="#1f2933" text-anchor="middle">5. Workers（常驻 10〜20 个并发智能体执行具体任务）</text>
+
+  <rect x="48" y="482" width="104" height="54" rx="7" fill="#f5f7fa" stroke="#9aa5b1" stroke-width="1.2"/>
+  <text x="100" y="503" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">设计与调研</text>
+  <text x="100" y="522" font-size="10.5" fill="#52606d" text-anchor="middle">按需启动专用 Worker</text>
+
+  <rect x="161" y="482" width="112" height="54" rx="7" fill="#f5f7fa" stroke="#9aa5b1" stroke-width="1.2"/>
+  <text x="217" y="503" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">实现与测试</text>
+  <text x="217" y="522" font-size="10.5" fill="#52606d" text-anchor="middle">DeepSeek V4.1 等</text>
+
+  <rect x="282" y="482" width="104" height="54" rx="7" fill="#f5f7fa" stroke="#9aa5b1" stroke-width="1.2"/>
+  <text x="334" y="503" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">评测与优化</text>
+  <text x="334" y="522" font-size="10.5" fill="#52606d" text-anchor="middle">基准测试驱动</text>
+
+  <rect x="395" y="482" width="107" height="54" rx="7" fill="#fdf3e1" stroke="#a15c07" stroke-width="1.3"/>
+  <text x="448.5" y="503" font-size="12" font-weight="700" fill="#a15c07" text-anchor="middle">PR 交叉审查</text>
+  <text x="448.5" y="522" font-size="10.5" fill="#a15c07" text-anchor="middle">必须跨模型家族</text>
+
+  <!-- Right Column Box A: Hard Design Separate Session -->
+  <rect x="556" y="50" width="204" height="122" rx="10" fill="#fdf3e1" stroke="#a15c07" stroke-width="1.5"/>
+  <text x="658" y="73" font-size="13" font-weight="700" fill="#a15c07" text-anchor="middle">复杂新架构设计路径</text>
+  <text x="658" y="95" font-size="11.2" fill="#1f2933" text-anchor="middle">在 Swarm 之外开启独立会话</text>
+  <text x="658" y="112" font-size="11.2" fill="#1f2933" text-anchor="middle">人类与 Claude / GPT 深入推敲</text>
+  <text x="658" y="134" font-size="11.3" font-weight="700" fill="#a15c07" text-anchor="middle">↓ 沉淀为 GitHub Issue</text>
+  <text x="658" y="153" font-size="11" fill="#52606d" text-anchor="middle">交由 Swarm 拆解、实现与验证</text>
+
+  <!-- Arrow Human -> Hard Design -> Superagent -->
+  <line x1="457" y1="78" x2="552" y2="78" stroke="#a15c07" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah-amber)"/>
+  <path d="M658 174 L658 295 L506 295" fill="none" stroke="#a15c07" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah-amber)"/>
+
+  <!-- Right Column Box B: Shared Rules & Design Docs -->
+  <rect x="556" y="316" width="204" height="110" rx="10" fill="#f5f7fa" stroke="#52606d" stroke-width="1.4"/>
+  <text x="658" y="339" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">共同判断标准与记忆</text>
+  <text x="570" y="362" font-size="11.2" fill="#1f2933">・跨仓库通用智能体规则</text>
+  <text x="580" y="379" font-size="10.5" fill="#52606d">(tensor4all-agent-rules)</text>
+  <text x="570" y="400" font-size="11.2" fill="#1f2933">・过往架构决策文档库</text>
+  <text x="580" y="416" font-size="10.5" fill="#52606d">(供 Superagent 与 Lead 查阅)</text>
+
+  <line x1="554" y1="384" x2="516" y2="384" stroke="#52606d" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah-slate)"/>
+
+  <!-- Right Column Box C: Cross-review & Verification Gates -->
+  <rect x="556" y="442" width="204" height="116" rx="10" fill="#fdf3e1" stroke="#a15c07" stroke-width="1.4"/>
+  <text x="658" y="465" font-size="13" font-weight="700" fill="#a15c07" text-anchor="middle">异构交叉审查与验证门禁</text>
+  <text x="570" y="487" font-size="11.2" fill="#1f2933">・合并前必须由不同供应商的</text>
+  <text x="580" y="503" font-size="11.2" fill="#1f2933">模型对完整 diff 进行审查</text>
+  <text x="580" y="520" font-size="10.5" fill="#52606d">(如 DeepSeek 实现 → GPT 等)</text>
+  <text x="570" y="541" font-size="11.2" fill="#1f2933">・自动化测试、基准参考与 CI</text>
+
+  <line x1="554" y1="509" x2="506" y2="509" stroke="#a15c07" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah-amber)"/>
+</svg>
