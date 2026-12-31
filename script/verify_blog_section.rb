@@ -58,7 +58,9 @@ expected_blog_pages = [
   "matrix-encryption-setup-checklist",
   "matrix-encryption-safety-recovery-checklist-ja",
   "matrix-encryption-safety-recovery-checklist",
-  "agentic-ai-to-rust-de-kagakugijutsukeisan-1nen-ja"
+  "agentic-ai-to-rust-de-kagakugijutsukeisan-1nen-ja",
+  "one-year-of-scientific-computing-with-agentic-ai-and-rust",
+  "agentic-ai-and-rust-scientific-computing-one-year-zh"
 ]
 
 expected_blog_pages.each do |slug|
